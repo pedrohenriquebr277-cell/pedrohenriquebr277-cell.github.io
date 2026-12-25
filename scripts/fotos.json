@@ -1,0 +1,35 @@
+{
+  "restaurante": {
+    "tamanhos": [
+      { "sufixo": "", "largura": 352, "altura": 352, "qualidade": 38 },
+      { "sufixo": "-g", "largura": 960, "altura": 720, "qualidade": 50 }
+    ],
+    "itens": [
+      { "nome": "lula-frita", "foto": "1682264895449-f75b342cbab6", "pagina": "COtv-D5osKA", "autor": "joaniesimon" },
+      { "nome": "bolinho-de-siri", "foto": "1767974963436-2208b3553561", "pagina": "__S2PQuHUjE", "autor": "tommaomaoer" },
+      { "nome": "camarao-alho-e-manteiga", "foto": "1625943553852-781c6dd46faa", "pagina": "HNmcgpzPHag", "autor": "ferhadd" },
+      { "nome": "batata-frita", "foto": "1518013431117-eb1465fa5752", "pagina": "8YBHgP0WrEo", "autor": "pixzolo" },
+      { "nome": "ostras", "foto": "1663072302693-d92701c4ef42", "pagina": "hItzuDWSlGM", "autor": "oskark" },
+      { "nome": "ceviche", "foto": "1535399831218-d5bd36d1a6b3", "pagina": "YmC1_EP6TJQ", "autor": "piratastudiofilm" },
+      { "nome": "tartare-de-atum", "foto": "1769830644804-0ede2ee32a62", "pagina": "DBQYSAf0sak", "autor": "simple_luxuries" },
+      { "nome": "moqueca", "foto": "1696071506684-98cc784a89df", "pagina": "IGsSbLoTkro", "autor": "tvieso" },
+      { "nome": "arroz-de-mar", "foto": "1534080564583-6be75777b70a", "pagina": "_79ZJS8pV70", "autor": "steven__chan" },
+      { "nome": "mexilhoes", "foto": "1710775694428-5f6e66ae6a4c", "pagina": "A55vhZCfPsI", "autor": "weekendtripcreator" },
+      { "nome": "arroz-de-cogumelos", "foto": "1609770424775-39ec362f2d94", "pagina": "D9fAmtjC284", "autor": "grissphoto" },
+      { "nome": "polvo", "foto": "1793195588874-bcbd9793ebbd", "pagina": "-dLkwAJSiic", "autor": "tommasoubezio" },
+      { "nome": "peixe-inteiro", "foto": "1718942899999-b3da4177ee2a", "pagina": "hVnClpnYUUk", "autor": "milo_photo" },
+      { "nome": "sardinha", "foto": "1792460237871-e2e750665404", "pagina": "92GaWwnSFts", "autor": "faculuca93" },
+      { "nome": "camarao-na-brasa", "foto": "1709327515207-110f910e8913", "pagina": "GmFrIt05b6c", "autor": "jesiofficial" },
+      { "nome": "couve-flor", "foto": "1669544695328-c2a61f9382e8", "pagina": "lpaJzSsIFGw", "autor": "moniqa" },
+      { "nome": "legumes-na-grelha", "foto": "1625944227313-4f7f68e6b3fa", "pagina": "AfsZ1KC2huY", "autor": "ferhadd" },
+      { "nome": "tomate-e-queijo", "foto": "1595587870672-c79b47875c6a", "pagina": "dJGeISqeEiw", "autor": "b_elena" },
+      { "nome": "berinjela", "foto": "1617460182733-e555b2ce5ede", "pagina": "Pj7Yf6Etb0A", "autor": "margaret_jaszowska" },
+      { "nome": "pudim", "foto": "1702728109878-c61a98d80491", "pagina": "TqPdzQ00I0U", "autor": "pires128" },
+      { "nome": "bolo-de-chocolate", "foto": "1654796605330-8a1248a2cb07", "pagina": "iw3bza94-r0", "autor": "abhishek_hajare" },
+      { "nome": "manga-e-maracuja", "foto": "1606673993554-a5f993a16e0d", "pagina": "ywc7plzTxGU", "autor": "grissphoto" },
+      { "nome": "caipirinha", "foto": "1613478223460-f448a4de829d", "pagina": "ZQ568s1d7_o", "autor": "mateusz_feliksik" },
+      { "nome": "refresco-de-maracuja", "foto": "1571161473325-1594dece4499", "pagina": "1JVwnL-A1Rs", "autor": "kulktd" },
+      { "nome": "mate-com-limao", "foto": "1561336486-16dd1489c933", "pagina": "ZIE9d5gJ5gA", "autor": "reneporter" }
+    ]
+  }
+}
