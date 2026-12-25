@@ -57,10 +57,7 @@ export function Produto({ modelo, corInicial, lenteInicial }: { modelo: Modelo; 
           <legend className="sr-only">Vista</legend>
           <div className="flex gap-2">
             {(Object.keys(vistas) as Vista[]).map((v) => (
-              <label
-                key={v}
-                className={`${ficha} grow lg:grow-0 lg:px-6`}
-              >
+              <label key={v} className={`${ficha} grow lg:grow-0 lg:px-6`}>
                 <input type="radio" name="vista" checked={v === vista} onChange={() => setVista(v)} className="sr-only" />
                 {vistas[v]}
               </label>

@@ -1,1 +1,27 @@
 @import "tailwindcss" source("./");
+
+@theme {
+  --color-*: initial;
+  --color-papel: #f6f5f1;
+  --color-tinta: #1b1b19;
+  --font-texto: var(--fonte-texto), sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+  }
+  ::selection {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
