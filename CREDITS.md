@@ -31,3 +31,10 @@ Todas do [Unsplash](https://unsplash.com), sob a [Licença Unsplash](https://uns
 | caipirinha | [@mateusz_feliksik](https://unsplash.com/@mateusz_feliksik) | https://unsplash.com/photos/ZQ568s1d7_o |
 | refresco-de-maracuja | [@kulktd](https://unsplash.com/@kulktd) | https://unsplash.com/photos/1JVwnL-A1Rs |
 | mate-com-limao | [@reneporter](https://unsplash.com/@reneporter) | https://unsplash.com/photos/ZIE9d5gJ5gA |
+
+## /otica
+
+| Arquivo | Autoria no Unsplash | Página da foto |
+|---|---|---|
+| rosto | [@jotalao](https://unsplash.com/@jotalao) | https://unsplash.com/photos/MphctUUI9vA |
+| olhos | [@jotalao](https://unsplash.com/@jotalao) | https://unsplash.com/photos/MphctUUI9vA |

@@ -6,7 +6,13 @@ const config = [
   ...vitals,
   ...typescript,
   // Exportação estática sem otimizador: <img> com AVIF já dimensionado é o caminho certo aqui.
-  { rules: { "@next/next/no-img-element": "off" } },
+  // Navegação entre páginas é do navegador: mais leve que o roteador e dá View Transitions nativas.
+  {
+    rules: {
+      "@next/next/no-img-element": "off",
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ];
 
 export default config;

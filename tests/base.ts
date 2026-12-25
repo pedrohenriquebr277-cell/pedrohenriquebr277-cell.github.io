@@ -23,6 +23,9 @@ export async function semLinkQuebrado(page: Page) {
   const links = await page.locator("a[href]").evaluateAll((as) => [...new Set(as.map((a) => (a as HTMLAnchorElement).href))]);
   expect(links.length).toBeGreaterThan(0);
   for (const link of new Set(links.map((l) => l.split("#")[0]))) expect((await page.request.get(link)).status(), link).toBe(200);
-  const ancoras = links.filter((l) => l.includes("#")).map((l) => l.split("#")[1]);
-  for (const id of ancoras) await expect(page.locator(`[id="${id}"]`), `#${id}`).toHaveCount(1);
+  for (const link of links.filter((l) => l.includes("#"))) {
+    const id = link.split("#")[1];
+    if (link.split("#")[0] === page.url().split("#")[0]) await expect(page.locator(`[id="${id}"]`), link).toHaveCount(1);
+    else expect(await (await page.request.get(link)).text(), link).toContain(`id="${id}"`);
+  }
 }

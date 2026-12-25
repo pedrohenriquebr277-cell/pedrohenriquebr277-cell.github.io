@@ -8,4 +8,12 @@ export const sites = [
     cor: "#16309a",
     tinta: "#f4f7ff",
   },
+  {
+    rota: "/otica/",
+    nome: "Vista Grossa",
+    tipo: "Loja virtual",
+    resumo: "Óculos de acetato desenhados em milímetros, todos na mesma escala. Da vitrine ao checkout simulado.",
+    cor: "#f3a6b8",
+    tinta: "#420a1f",
+  },
 ];

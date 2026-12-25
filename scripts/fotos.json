@@ -31,5 +31,31 @@
       { "nome": "refresco-de-maracuja", "foto": "1571161473325-1594dece4499", "pagina": "1JVwnL-A1Rs", "autor": "kulktd" },
       { "nome": "mate-com-limao", "foto": "1561336486-16dd1489c933", "pagina": "ZIE9d5gJ5gA", "autor": "reneporter" }
     ]
+  },
+  "otica": {
+    "itens": [
+      {
+        "nome": "rosto",
+        "foto": "1520529277867-dbf8c5e0b340",
+        "pagina": "MphctUUI9vA",
+        "autor": "jotalao",
+        "girar": 4.2,
+        "recorte": { "left": 186, "top": 639, "width": 1382, "height": 1382 },
+        "tamanhos": [
+          { "sufixo": "", "largura": 960, "altura": 960, "qualidade": 48 }
+        ]
+      },
+      {
+        "nome": "olhos",
+        "foto": "1520529277867-dbf8c5e0b340",
+        "pagina": "MphctUUI9vA",
+        "autor": "jotalao",
+        "girar": 4.2,
+        "recorte": { "left": 316, "top": 941, "width": 1122, "height": 466 },
+        "tamanhos": [
+          { "sufixo": "", "largura": 1040, "altura": 432, "qualidade": 48 }
+        ]
+      }
+    ]
   }
 }

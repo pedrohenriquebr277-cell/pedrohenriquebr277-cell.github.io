@@ -9,14 +9,15 @@ const fotos = JSON.parse(readFileSync(new URL("./fotos.json", import.meta.url)))
 for (const [pasta, { tamanhos, itens }] of Object.entries(fotos)) {
   mkdirSync(`public/${pasta}`, { recursive: true });
   await Promise.all(
-    itens.map(async ({ nome, foto }) => {
-      const saidas = tamanhos.map((t) => ({ ...t, arquivo: `public/${pasta}/${nome}${t.sufixo}.avif` }));
+    itens.map(async ({ nome, foto, girar = 0, recorte, tamanhos: proprios }) => {
+      const saidas = (proprios ?? tamanhos).map((t) => ({ ...t, arquivo: `public/${pasta}/${nome}${t.sufixo}.avif` }));
       if (saidas.every((s) => existsSync(s.arquivo))) return;
       const resposta = await fetch(`https://images.unsplash.com/photo-${foto}?w=1600&q=85&fm=jpg`);
       if (!resposta.ok) throw new Error(`${nome}: HTTP ${resposta.status}`);
-      const original = Buffer.from(await resposta.arrayBuffer());
+      let original = sharp(await resposta.arrayBuffer()).rotate(girar);
+      if (recorte) original = original.extract(recorte);
       for (const { largura, altura, qualidade, arquivo } of saidas)
-        await sharp(original).resize(largura, altura).avif({ quality: qualidade }).toFile(arquivo);
+        await original.clone().resize(largura, altura).avif({ quality: qualidade }).toFile(arquivo);
     }),
   );
 }

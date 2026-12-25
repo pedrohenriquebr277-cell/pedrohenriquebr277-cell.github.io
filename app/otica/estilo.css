@@ -1,0 +1,93 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --color-*: initial;
+  --color-rosa: #f3a6b8;
+  --color-cal: #fde9ed;
+  --color-vinho: #420a1f;
+  --color-verde: #0b5d3b;
+  --color-tijolo: #a3180c;
+  --font-letreiro: var(--fonte-letreiro), serif;
+  --font-texto: var(--fonte-texto), sans-serif;
+  --radius-placa: 4px;
+}
+
+@layer base {
+  html {
+    background: var(--color-rosa);
+    color: var(--color-vinho);
+    font-family: var(--font-texto);
+    accent-color: var(--color-vinho);
+    scrollbar-color: var(--color-vinho) var(--color-rosa);
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--color-vinho);
+    color: var(--color-cal);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-letreiro);
+    font-weight: 400;
+    /* Os pares "de" e "do" da Shrikhand se encostam com o ajuste da própria fonte. */
+    font-kerning: none;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  /* O foco do teclado não para atrás da barra de compra. */
+  input,
+  button,
+  a {
+    scroll-margin-block: 7rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Sombra de objeto preso na parede, com luz de cima. */
+.pendurado {
+  filter: drop-shadow(0 0.5em 0.4em rgb(66 10 31 / 0.3));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* A armação viaja da prateleira para o palco entre uma página e outra. A regra que liga isso está no layout. */
+  ::view-transition-group(*) {
+    animation-duration: 350ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* A placa balança uma vez, como em dia de vento, e para. */
+  .letreiro {
+    transform-origin: 50% 0;
+    animation: balanco 2.6s ease-in-out;
+  }
+  @keyframes balanco {
+    0% {
+      rotate: 2.4deg;
+    }
+    22% {
+      rotate: -1.6deg;
+    }
+    44% {
+      rotate: 1deg;
+    }
+    64% {
+      rotate: -0.5deg;
+    }
+    82% {
+      rotate: 0.2deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+}
