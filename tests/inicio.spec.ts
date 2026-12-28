@@ -13,3 +13,17 @@ test("página inicial apresenta e abre cada site", async ({ page }) => {
     await expect(page).toHaveTitle(new RegExp(site.nome));
   }
 });
+
+test("as telas dos sites aparecem sem corte lateral em qualquer largura", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 390, 768, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cortadas = await page
+      .locator("main img")
+      .evaluateAll(
+        (fotos: HTMLImageElement[]) =>
+          fotos.filter((f) => f.clientWidth / f.clientHeight < Number(f.getAttribute("width")) / Number(f.getAttribute("height"))).length,
+      );
+    expect(cortadas, `${width}px`).toBe(0);
+  }
+});

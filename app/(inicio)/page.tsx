@@ -24,7 +24,7 @@ export default function Page() {
               alt=""
               width="680"
               height="1255"
-              className="mx-auto -mb-40 mt-auto h-[34rem] w-[21rem] max-w-full rounded-t-3xl border-8 border-current object-cover object-top transition-transform duration-500 ease-out group-hover:-translate-y-4 motion-reduce:transition-none lg:-mb-24"
+              className="mx-auto -mb-40 mt-auto aspect-[21/34] w-[21rem] max-w-full rounded-t-3xl border-8 border-current object-cover object-top transition-transform duration-500 ease-out group-hover:-translate-y-4 motion-reduce:transition-none lg:-mb-24"
             />
           </a>
         ))}
