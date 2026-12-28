@@ -7,9 +7,12 @@ import { MarcaDieta } from "./marca-dieta";
 
 const pratos = new Map(cardapio.flatMap((c) => c.pratos).map((p) => [p.slug, p]));
 
+// O clique pode chegar antes de o painel acompanhar o endereço; até lá, o link navega de verdade.
+let painelPronto = false;
+
 /** Abre o prato sem recarregar a página. Sem JavaScript pronto, o link comum leva ao mesmo endereço. */
 export function abrirPrato(e: React.MouseEvent<HTMLAnchorElement>) {
-  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!painelPronto || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   history.pushState({ abertoNaLista: true }, "", e.currentTarget.href);
 }
@@ -22,6 +25,10 @@ export function PainelPrato() {
   if (prato && prato !== exibido) setExibido(prato);
 
   const painel = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    painelPronto = true;
+  }, []);
 
   useEffect(() => {
     if (prato) painel.current?.showModal();

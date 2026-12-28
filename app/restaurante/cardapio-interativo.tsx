@@ -170,8 +170,7 @@ export function Cardapio({ nome }: { nome: React.ReactNode }) {
                       <div className="flex items-baseline justify-between gap-3 font-titulo text-[1.375rem] leading-[1.05] font-semibold lg:text-2xl">
                         <h3 className="underline-offset-4 group-hover:underline">{prato.nome}</h3>
                         <span className={`shrink-0 tabular-nums ${prato.esgotado ? "text-nevoa line-through" : "text-gema"}`}>
-                          <span className="sr-only">R$ </span>
-                          {prato.preco}
+                          R$ {prato.preco}
                         </span>
                       </div>
                       <p className="mt-1 leading-snug text-nevoa">{prato.descricao}</p>
