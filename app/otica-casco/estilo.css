@@ -1,0 +1,82 @@
+@import "tailwindcss" source("./");
+@import "../_loja/base.css";
+@source "../_loja";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-cafe: #2b1810;
+  --color-tartaruga: #7a3d12;
+  --color-mel: #e6a83a;
+  --color-mel-claro: #f6d999;
+  --color-acao: var(--color-cafe);
+  --color-sobre-acao: var(--color-white);
+  --color-acao-viva: var(--color-tartaruga);
+  --color-escolha: var(--color-cafe);
+  --color-sobre-escolha: var(--color-white);
+  --color-erro: #a3260f;
+  --radius-botao: 999px;
+  --radius-caixa: 1rem;
+  --font-titulo: var(--fonte-titulo), serif;
+  --font-texto: var(--fonte-texto), sans-serif;
+}
+
+@utility titulo {
+  font-family: var(--font-titulo);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+:root {
+  --campo: var(--color-white);
+  --tinta: var(--color-cafe);
+  font-family: var(--font-texto);
+}
+
+/* Distância da lente até o meio do quadro. Registrada para poder ser animada. */
+@property --x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.quadro {
+  --y: 6.75rem;
+  --raio: 6.75rem;
+}
+@media (min-width: 64rem) {
+  .quadro {
+    --y: 10.5rem;
+    --raio: 10.5rem;
+  }
+}
+/* Camadas próprias: mover a lente não redesenha o desfoque, que é a parte cara. */
+.quadro > * {
+  will-change: transform;
+}
+.quadro .nitido {
+  clip-path: circle(var(--raio) at calc(50% + var(--x)) var(--y));
+}
+.quadro .aro {
+  width: calc(var(--raio) * 2);
+  translate: calc(var(--x) - 50%) calc(var(--y) - 50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Só na volta ao meio, quando o mouse sai. Com ele em cima, animar deixaria a lente atrasada. */
+  @media (hover: hover) {
+    .quadro:not(:hover) {
+      transition: --x 0.25s ease-out;
+    }
+  }
+
+  /* O olho entra em foco uma vez, como a vista ao pôr os óculos. */
+  .foco {
+    animation: focar 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes focar {
+    from {
+      filter: blur(16px);
+      scale: 1.06;
+    }
+  }
+}

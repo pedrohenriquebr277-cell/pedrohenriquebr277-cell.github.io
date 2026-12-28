@@ -36,5 +36,28 @@ Todas do [Unsplash](https://unsplash.com), sob a [Licença Unsplash](https://uns
 
 | Arquivo | Autoria no Unsplash | Página da foto |
 |---|---|---|
-| rosto | [@jotalao](https://unsplash.com/@jotalao) | https://unsplash.com/photos/MphctUUI9vA |
-| olhos | [@jotalao](https://unsplash.com/@jotalao) | https://unsplash.com/photos/MphctUUI9vA |
+| horizonte | [@chuchu123456](https://unsplash.com/@chuchu123456) | https://unsplash.com/photos/pYuqCHq6kDE |
+| horizonte-m | [@chuchu123456](https://unsplash.com/@chuchu123456) | https://unsplash.com/photos/pYuqCHq6kDE |
+| horizonte-lente | [@tannerrmorann__](https://unsplash.com/@tannerrmorann__) | https://unsplash.com/photos/qypcwlOf9eQ |
+| horizonte-lente-m | [@tannerrmorann__](https://unsplash.com/@tannerrmorann__) | https://unsplash.com/photos/qypcwlOf9eQ |
+| olhos-1 | [@susanduran07](https://unsplash.com/@susanduran07) | https://unsplash.com/photos/LHaqQkG_mgQ |
+| olhos-2 | [@bienarts14](https://unsplash.com/@bienarts14) | https://unsplash.com/photos/J27xRQWAnJ4 |
+| olhos-3 | [@agecymru](https://unsplash.com/@agecymru) | https://unsplash.com/photos/KBRytaQYDGA |
+| olhos-4 | [@marcospradobr](https://unsplash.com/@marcospradobr) | https://unsplash.com/photos/y6yrNx1MBEg |
+| p-vigia | [@redowandhrubo](https://unsplash.com/@redowandhrubo) | https://unsplash.com/photos/fWGMEbTzVAE |
+| p-butuca | [@redowandhrubo](https://unsplash.com/@redowandhrubo) | https://unsplash.com/photos/arWoSRonAk0 |
+| p-espia | [@redowandhrubo](https://unsplash.com/@redowandhrubo) | https://unsplash.com/photos/OWfBsDDOUlQ |
+| p-soslaio | [@art441](https://unsplash.com/@art441) | https://unsplash.com/photos/0zA84TFRjI8 |
+| p-mirante | [@art441](https://unsplash.com/@art441) | https://unsplash.com/photos/PZD8elcoHPI |
+
+## /otica-casco
+
+| Arquivo | Autoria no Unsplash | Página da foto |
+|---|---|---|
+| iris | [@ugodly](https://unsplash.com/@ugodly) | https://unsplash.com/photos/4EDJgGj419U |
+| iris-m | [@ugodly](https://unsplash.com/@ugodly) | https://unsplash.com/photos/4EDJgGj419U |
+| exame | [@joaosoaresmelo](https://unsplash.com/@joaosoaresmelo) | https://unsplash.com/photos/-OpWKFHA_yQ |
+| p-relance | [@vooglam_official](https://unsplash.com/@vooglam_official) | https://unsplash.com/photos/YC6h3oEiLxc |
+| p-rabo-de-olho | [@zeelool_official](https://unsplash.com/@zeelool_official) | https://unsplash.com/photos/kQRtNeFxAcw |
+| p-luneta | [@luciasuescun](https://unsplash.com/@luciasuescun) | https://unsplash.com/photos/tUyg4nIQHPk |
+| p-janela | [@zeelool_official](https://unsplash.com/@zeelool_official) | https://unsplash.com/photos/jS-vBufwKyY |

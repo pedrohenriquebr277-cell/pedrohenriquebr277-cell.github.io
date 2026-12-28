@@ -1,0 +1,31 @@
+/* Regras comuns às duas lojas. Cada uma define --tinta, --campo, a utility `titulo` e os papéis acao, escolha, erro, botao e caixa. */
+@layer base {
+  html {
+    background: var(--campo);
+    color: var(--tinta);
+    accent-color: var(--tinta);
+    scroll-padding-top: 1rem;
+    scrollbar-color: var(--tinta) var(--campo);
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--tinta);
+    color: var(--campo);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

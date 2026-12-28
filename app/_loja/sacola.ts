@@ -1,29 +1,28 @@
 import { useSyncExternalStore } from "react";
-import { lentes, modelos, temEstoque, type Cor } from "./catalogo";
+import { lentes, modelos, type Loja } from "./catalogo";
 
-const CHAVE = "vista-grossa:sacola";
 export const MAXIMO = 5;
 
-export type Item = { modelo: string; cor: Cor; lente: number; opcao: string; qtd: number };
+export type Item = { modelo: string; lente: number; opcao: string; qtd: number };
 
 /** Junta o item guardado ao catálogo. Nome e preço vêm sempre do catálogo, nunca do que está salvo no navegador. */
-export function detalhar(item: Item) {
-  const modelo = modelos.find((m) => m.slug === item.modelo);
+export function detalhar(loja: Loja, item: Item) {
+  const modelo = modelos.find((m) => m.loja === loja && m.slug === item.modelo);
   const tamanho = modelo?.tamanhos.find((t) => t.lente === item.lente);
   const opcao = modelo && lentes[modelo.uso].find((l) => l.id === item.opcao);
-  if (!modelo || !tamanho || !opcao || !modelo.cores.includes(item.cor) || !temEstoque(modelo, item.cor, tamanho)) return;
+  if (!modelo || !tamanho || tamanho.esgotado || !opcao) return;
   if (!Number.isInteger(item.qtd) || item.qtd < 1) return;
   return { ...item, qtd: Math.min(item.qtd, MAXIMO), modelo, tamanho, opcao, preco: modelo.preco + opcao.soma };
 }
 
 export type Linha = NonNullable<ReturnType<typeof detalhar>>;
 
-export function interpretar(texto: string | null): Item[] {
+export function interpretar(loja: Loja, texto: string | null): Item[] {
   try {
     const dados: unknown = JSON.parse(texto ?? "[]");
     if (!Array.isArray(dados)) return [];
     return dados.flatMap((d) => {
-      const linha = d && detalhar(d);
+      const linha = d && detalhar(loja, d);
       return linha ? { ...d, qtd: linha.qtd } : [];
     });
   } catch {
@@ -31,21 +30,20 @@ export function interpretar(texto: string | null): Item[] {
   }
 }
 
-let textoLido: string | null | undefined;
-let itensLidos: Item[] = [];
+const chave = (loja: Loja) => `${loja}:sacola`;
 
-function ler() {
+// Última leitura. O React exige a mesma lista enquanto o texto guardado não muda.
+let lido: { loja: Loja; texto: string | null; itens: Item[] } | undefined;
+
+function ler(loja: Loja) {
   let texto: string | null = null;
   try {
-    texto = localStorage.getItem(CHAVE);
+    texto = localStorage.getItem(chave(loja));
   } catch {
     // Armazenamento bloqueado pelo navegador: a loja segue utilizável, com a sacola vazia.
   }
-  if (texto !== textoLido) {
-    textoLido = texto;
-    itensLidos = interpretar(texto);
-  }
-  return itensLidos;
+  if (lido?.loja !== loja || lido.texto !== texto) lido = { loja, texto, itens: interpretar(loja, texto) };
+  return lido.itens;
 }
 
 const ouvintes = new Set<() => void>();
@@ -60,9 +58,9 @@ function assinar(avisar: () => void) {
 }
 
 /** Devolve false se o navegador não deixar gravar. */
-function gravar(itens: Item[]) {
+function gravar(loja: Loja, itens: Item[]) {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(itens));
+    localStorage.setItem(chave(loja), JSON.stringify(itens));
   } catch {
     return false;
   }
@@ -70,23 +68,30 @@ function gravar(itens: Item[]) {
   return true;
 }
 
-export const chaveDe = (i: Item) => [i.modelo, i.cor, i.lente, i.opcao].join("|");
+export const chaveDe = (i: Item) => [i.modelo, i.lente, i.opcao].join("|");
 
-export function adicionar(novo: Item) {
-  const itens = ler();
+export function adicionar(loja: Loja, novo: Item) {
+  const itens = ler(loja);
   const igual = itens.find((i) => chaveDe(i) === chaveDe(novo));
-  return gravar(igual ? itens.map((i) => (i === igual ? { ...i, qtd: Math.min(i.qtd + novo.qtd, MAXIMO) } : i)) : [...itens, novo]);
+  return gravar(loja, igual ? itens.map((i) => (i === igual ? { ...i, qtd: Math.min(i.qtd + novo.qtd, MAXIMO) } : i)) : [...itens, novo]);
 }
 
 /** Quantidade 0 remove o item. */
-export const mudarQtd = (item: Item, qtd: number) =>
-  gravar(ler().flatMap((i) => (chaveDe(i) !== chaveDe(item) ? i : qtd > 0 ? { ...i, qtd: Math.min(qtd, MAXIMO) } : [])));
+export const mudarQtd = (loja: Loja, item: Item, qtd: number) =>
+  gravar(
+    loja,
+    ler(loja).flatMap((i) => (chaveDe(i) !== chaveDe(item) ? i : qtd > 0 ? { ...i, qtd: Math.min(qtd, MAXIMO) } : [])),
+  );
 
-export const esvaziar = () => gravar([]);
+export const esvaziar = (loja: Loja) => gravar(loja, []);
 
 /** null enquanto a página ainda não leu o navegador (HTML estático e hidratação). */
-export function useSacola() {
-  return useSyncExternalStore<Item[] | null>(assinar, ler, () => null);
+export function useSacola(loja: Loja) {
+  return useSyncExternalStore<Item[] | null>(
+    assinar,
+    () => ler(loja),
+    () => null,
+  );
 }
 
 export const subtotalDe = (linhas: Linha[]) => linhas.reduce((soma, l) => soma + l.preco * l.qtd, 0);

@@ -1,7 +1,6 @@
-import { faixaDe, larguraTotal, modelos, reais } from "../app/otica/catalogo";
-import { descontoPix, interpretar, precoFrete } from "../app/otica/sacola";
-import { variacaoPara } from "../app/otica/vitrine";
 import type { Locator, Page } from "@playwright/test";
+import { achar, daLoja, faixaDe, larguraTotal, lojas, modelos, reais, type Loja } from "../app/_loja/catalogo";
+import { descontoPix, interpretar, precoFrete } from "../app/_loja/sacola";
 import { expect, semLinkQuebrado, semRolagemHorizontal, test } from "./base";
 
 const semNbsp = (valor: number) => reais(valor).replace(/\s/g, " ");
@@ -9,168 +8,261 @@ const semNbsp = (valor: number) => reais(valor).replace(/\s/g, " ");
 /** Clica no rótulo, como o cliente faz: o campo em si é invisível. */
 const marcar = (onde: Page | Locator, rotulo: string | RegExp) => onde.locator("label").filter({ hasText: rotulo }).click();
 
-test("vitrine mostra todos os modelos, sem link quebrado", async ({ page }) => {
-  await page.goto("/otica/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-  await expect(page.getByRole("heading", { level: 3 })).toHaveText(modelos.map((m) => m.nome));
-  await expect(page.getByText("Projeto conceito")).toBeVisible();
-  await semRolagemHorizontal(page);
-  await semLinkQuebrado(page);
-});
-
-test("toda página de modelo abre, com ficha certa e sem rolagem horizontal", async ({ page }) => {
-  for (const m of modelos) {
-    await page.goto(`/otica/${m.slug}/`);
-    await expect(page.getByRole("heading", { level: 1, name: m.nome })).toBeVisible();
-    await expect(page.locator("dl")).toContainText(`Largura total${larguraTotal(m, m.tamanhos[0])} mm`);
+async function semRolagemEmTodaLargura(page: Page) {
+  const tamanho = page.viewportSize()!;
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ ...tamanho, width });
     await semRolagemHorizontal(page);
   }
-});
+  await page.setViewportSize(tamanho);
+}
 
-test("fluxo principal: da vitrine ao fim do checkout", async ({ page }) => {
-  await page.goto("/otica/");
+/** O que muda de uma loja para a outra; o resto do fluxo é o mesmo. `comprado` tem dois tamanhos com estoque. */
+const casos = {
+  otica: { titulo: "Até onde a vista alcança", esgotado: "butuca", comprado: "soslaio" },
+  "otica-casco": { titulo: "Olho no olho", esgotado: "relance", comprado: "rabo-de-olho" },
+};
 
-  // Filtra e abre o Farol já na cor filtrada.
-  await marcar(page, "Para grau");
-  await marcar(page, "Larga");
-  await marcar(page, "Mostarda");
-  await expect(page.getByRole("status").filter({ hasText: "modelo" })).toContainText("1 modelo,");
-  await page.getByRole("link", { name: /Farol/ }).click();
-  await expect(page).toHaveURL(/\/otica\/farol\/\?cor=mostarda&lente=54$/);
-  await expect(page.getByRole("radio", { name: "Mostarda" })).toBeChecked();
+for (const loja of Object.keys(lojas) as Loja[]) {
+  const nome = lojas[loja];
+  const { titulo, esgotado, comprado } = casos[loja];
 
-  // Voltar encontra os filtros como estavam.
-  await page.goBack();
-  await expect(page.getByRole("checkbox", { name: "Mostarda" })).toBeChecked();
-  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Farol"]);
-  await page.goForward();
+  test(`${nome}: abertura inteira, fotos carregadas e nenhum link quebrado`, async ({ page }) => {
+    await page.goto(`/${loja}/`);
+    await expect(page).toHaveTitle(new RegExp(nome));
+    await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Ver armações" }).first()).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText("Projeto conceito")).toBeVisible();
+    await expect(page.getByText(/cartão de banco/i)).toHaveCount(0);
+    for (const foto of await page.locator("img:visible").all()) {
+      await foto.scrollIntoViewIfNeeded();
+      await expect(foto).not.toHaveJSProperty("naturalWidth", 0);
+    }
+    await semLinkQuebrado(page);
+    await semRolagemEmTodaLargura(page);
+  });
 
-  // Variações: tamanho sem estoque bloqueia a compra; a lente com grau muda o preço.
-  await marcar(page, /Média/);
-  await expect(page.getByRole("button", { name: "Esgotado nesta combinação" })).toBeDisabled();
-  await marcar(page, /Verde garrafa/);
-  await marcar(page, /Com grau/);
-  await expect(page.getByText("R$ 749", { exact: true })).toBeVisible();
-  for (const vista of ["No rosto", "Medidas"]) {
-    await marcar(page, vista);
-    await expect(page.getByRole("img", { name: /^Farol/ })).toBeVisible();
-  }
-  await page.getByRole("button", { name: "Pôr na sacola" }).click();
-  await page.getByRole("link", { name: "Ver a sacola" }).click();
+  test(`${nome}: toda página de armação abre, com foto e medidas certas`, async ({ page }) => {
+    for (const m of daLoja(loja)) {
+      await page.goto(`/${loja}/${m.slug}/`);
+      await expect(page.getByRole("heading", { level: 1, name: m.nome })).toBeVisible();
+      await expect(page.getByRole("img", { name: m.alt })).not.toHaveJSProperty("naturalWidth", 0);
+      const largura = m.tamanhos.map((t) => `${larguraTotal(m, t)} mm`).join(" ");
+      await expect(page.getByRole("row", { name: `Largura total ${largura}` })).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Outras armações" })
+          .or(page.getByRole("region", { name: "Do mesmo casco" }))
+          .getByRole("heading", { level: 3 }),
+      ).toHaveText(
+        daLoja(loja)
+          .filter((o) => o !== m)
+          .map((o) => o.nome),
+      );
+      await semRolagemEmTodaLargura(page);
+    }
+    await semLinkQuebrado(page);
+  });
 
-  // Sacola: quantidade, persistência ao recarregar.
-  await expect(page.getByText("Verde garrafa, lente 51 mm, com grau")).toBeVisible();
-  await page.getByRole("button", { name: "Pôr mais um par de Farol" }).click();
-  await page.reload();
-  await expect(page.getByRole("link", { name: "Sacola 2 pares" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Resumo" })).toContainText("R$ 1.498");
-  await expect(page.getByText("Frete padrão grátis")).toBeVisible();
-  await semRolagemHorizontal(page);
-  await semLinkQuebrado(page);
-  await page.getByRole("link", { name: "Fechar pedido" }).click();
+  test(`${nome}: tamanho esgotado bloqueia a compra`, async ({ page }) => {
+    const modelo = achar(esgotado);
+    await page.goto(`/${loja}/${esgotado}/`);
+    await marcar(
+      page,
+      faixaDe(
+        modelo,
+        modelo.tamanhos.find((t) => t.esgotado)!,
+      ),
+    );
+    await expect(page.getByRole("button", { name: "Esgotado neste tamanho" })).toBeDisabled();
+    await marcar(
+      page,
+      faixaDe(
+        modelo,
+        modelo.tamanhos.find((t) => !t.esgotado)!,
+      ),
+    );
+    await expect(page.getByRole("button", { name: "Pôr na sacola" })).toBeEnabled();
+  });
 
-  // Checkout: valida antes de concluir e leva o foco ao primeiro erro.
-  const concluir = page.getByRole("button", { name: "Concluir pedido simulado" });
-  await concluir.click();
-  await expect(page.getByLabel("Nome completo")).toBeFocused();
-  await expect(page.getByLabel("Nome completo")).toHaveAccessibleDescription("Escreva nome e sobrenome.");
-  await page.getByLabel("Nome completo").fill("Dora Lima");
-  await page.getByLabel("E-mail").fill("dora@exemplo.com.br");
-  await page.getByLabel("CEP").fill("0131-100");
-  await page.getByLabel("Rua ou avenida").fill("Rua Augusta");
-  await page.getByLabel("Número").fill("120");
-  await page.getByLabel("Cidade").fill("São Paulo");
-  await page.getByLabel("Estado").selectOption("SP");
-  await concluir.click();
-  await expect(page.getByLabel("CEP")).toBeFocused();
-  await page.getByLabel("CEP").fill("01310-100");
+  test(`${nome}: da vitrine ao fim do checkout`, async ({ page }) => {
+    const modelo = achar(comprado);
+    const [, maior] = modelo.tamanhos;
+    const dois = 2 * (modelo.preco + 220);
+    await page.goto(`/${loja}/`);
+    await page.getByRole("link", { name: modelo.nome }).click();
+    await expect(page).toHaveURL(`/${loja}/${comprado}/`);
 
-  const resumo = page.getByRole("region", { name: "Resumo" });
-  await expect(resumo).toContainText(`Total${semNbsp(1498 * 0.95)}`);
-  await marcar(page, /Expresso/);
-  await marcar(page, /Cartão de crédito/);
-  await expect(resumo).toContainText("TotalR$ 1.543");
-  await semRolagemHorizontal(page);
-  await concluir.click();
+    // Variações: o tamanho muda o que vai para a sacola; a lente com grau muda o preço.
+    await marcar(page, faixaDe(modelo, maior));
+    await marcar(page, /Com grau/);
+    await expect(page.getByText(semNbsp(modelo.preco + 220), { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Pôr na sacola" }).click();
+    await page.getByRole("link", { name: "Ver a sacola" }).click();
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pedido simulado concluído");
-  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
-  await expect(page.getByText("nada foi cobrado nem enviado")).toBeVisible();
-  await expect(page.getByRole("main")).toContainText("R$ 1.543");
-  await expect(page.getByRole("link", { name: "Sacola 0 pares" })).toBeVisible();
-  await semRolagemHorizontal(page);
-  await semLinkQuebrado(page);
-});
+    // Sacola: quantidade, persistência ao recarregar.
+    await expect(page.getByText(`Lente ${maior.lente} mm, com grau`)).toBeVisible();
+    await page.getByRole("button", { name: `Pôr mais um par de ${modelo.nome}` }).click();
+    await page.reload();
+    await expect(page.getByRole("link", { name: "Sacola 2 pares" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Resumo" })).toContainText(semNbsp(dois));
+    await expect(page.getByText("Frete padrão grátis")).toBeVisible();
+    await semRolagemEmTodaLargura(page);
+    await semLinkQuebrado(page);
+    await page.getByRole("link", { name: "Fechar pedido" }).click();
 
-test("compra pela placa da entrada, com o acetato escolhido", async ({ page }) => {
-  await page.goto("/otica/");
-  const placa = page.getByRole("region", { name: "Modelo na placa" });
-  await marcar(placa, "Azul piscina");
-  await placa.getByRole("button", { name: "Pôr na sacola" }).click();
-  await placa.getByRole("link", { name: "Ver a sacola" }).click();
-  await expect(page.getByText("Azul piscina, lente 52 mm, só a armação")).toBeVisible();
-  await page.getByRole("button", { name: "Remover Soslaio" }).click();
+    // Checkout: pede a receita só porque há lente de grau; valida e leva o foco ao primeiro erro.
+    await expect(page.getByLabel("Foto da receita")).toBeVisible();
+    await semRolagemEmTodaLargura(page);
+    const concluir = page.getByRole("button", { name: "Concluir pedido simulado" });
+    await concluir.click();
+    await expect(page.getByLabel("Nome completo")).toBeFocused();
+    await expect(page.getByLabel("Nome completo")).toHaveAccessibleDescription("Escreva nome e sobrenome.");
+    await page.getByLabel("Nome completo").fill("Dora Lima");
+    await page.getByLabel("E-mail").fill("dora@exemplo.com.br");
+    await page.getByLabel("CEP").fill("0131-100");
+    await page.getByLabel("Rua ou avenida").fill("Rua Augusta");
+    await page.getByLabel("Número").fill("120");
+    await page.getByLabel("Cidade").fill("São Paulo");
+    await page.getByLabel("Estado").selectOption("SP");
+    await concluir.click();
+    await expect(page.getByLabel("CEP")).toBeFocused();
+    await page.getByLabel("CEP").fill("01310-100");
+
+    const resumo = page.getByRole("region", { name: "Resumo" });
+    await expect(resumo).toContainText(`Total${semNbsp(dois * 0.95)}`);
+    await marcar(page, /Expresso/);
+    await marcar(page, /Cartão de crédito/);
+    await expect(resumo).toContainText(`Total${semNbsp(dois + 45)}`);
+    await concluir.click();
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pedido simulado concluído");
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    await expect(page.getByText("nada foi cobrado nem enviado")).toBeVisible();
+    await expect(page.getByRole("main")).toContainText(semNbsp(dois + 45));
+    await expect(page.getByRole("link", { name: "Sacola 0 pares" })).toBeVisible();
+    await semRolagemEmTodaLargura(page);
+    await semLinkQuebrado(page);
+  });
+
+  test(`${nome}: com armazenamento bloqueado, avisa em vez de fingir que guardou`, async ({ page }) => {
+    await page.addInitScript(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("bloqueado");
+      };
+    });
+    await page.goto(`/${loja}/${comprado}/`);
+    await page.getByRole("button", { name: "Pôr na sacola" }).click();
+    await expect(page.getByText("Seu navegador bloqueou o armazenamento")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sacola 0 pares" })).toBeVisible();
+  });
+
+  test(`${nome}: com movimento reduzido, nada se anima`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/${loja}/`);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+}
+
+test("as sacolas são separadas; tamanho e lente funcionam pelo teclado", async ({ page }) => {
+  await page.goto("/otica/mirante/");
+  await page.getByRole("radio", { name: /^Solar Lente/ }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("radio", { name: /Solar com grau/ })).toBeChecked();
+  await page.getByRole("button", { name: "Pôr na sacola" }).press("Enter");
+  await expect(page.getByRole("link", { name: "Sacola 1 par" })).toBeVisible();
+  await page.goto("/otica-casco/sacola/");
+  await expect(page.getByText("Nada aqui ainda")).toBeVisible();
+  await page.goto("/otica/sacola/");
+  await page.getByRole("button", { name: "Remover Mirante" }).click();
   await expect(page.getByText("Nada aqui ainda")).toBeVisible();
 });
 
-test("com armazenamento bloqueado, avisa em vez de fingir que guardou", async ({ page }) => {
-  await page.addInitScript(() => {
-    Storage.prototype.setItem = () => {
-      throw new DOMException("bloqueado");
-    };
-  });
-  await page.goto("/otica/farol/");
+test("sem lente de grau, o checkout não pede receita", async ({ page }) => {
+  await page.goto("/otica-casco/luneta/");
   await page.getByRole("button", { name: "Pôr na sacola" }).click();
-  await expect(page.getByText("Seu navegador bloqueou o armazenamento")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Sacola 0 pares" })).toBeVisible();
+  await page.goto("/otica-casco/checkout/");
+  await expect(page.getByLabel("Nome completo")).toBeVisible();
+  await expect(page.getByLabel("Foto da receita")).toHaveCount(0);
 });
 
-test("filtros sem resultado mostram a saída", async ({ page }) => {
-  await page.goto("/otica/");
-  await marcar(page, "De sol");
-  await marcar(page.getByRole("region", { name: "Vitrine" }), "Verde garrafa");
-  await expect(page.getByText("Prateleira vazia")).toBeVisible();
-  await semRolagemHorizontal(page);
-  await page.getByRole("button", { name: "Limpar filtros" }).click();
-  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(modelos.length);
-});
+test("Casco: a lente segue o mouse; no toque, arrastar a lente e rolar a página são gestos separados", async ({ page, isMobile }) => {
+  await page.goto("/otica-casco/");
+  const lente = () =>
+    page.locator(".aro").evaluate((e) => {
+      const [aro, area] = [e.getBoundingClientRect(), e.parentElement!.getBoundingClientRect()];
+      return { x: aro.left + aro.width / 2 - area.left, y: aro.top + aro.height / 2 - area.top };
+    });
+  const quadro = page.locator(".quadro");
+  await expect(page.getByText("Arraste a lente para ler")).toBeVisible({ visible: isMobile });
+  await expect(page.getByText("Passe o mouse para ler")).toBeVisible({ visible: !isMobile });
 
-test("filtros e chips funcionam pelo teclado", async ({ page }) => {
-  await page.goto("/otica/");
-  await page.getByRole("checkbox", { name: "Para grau" }).focus();
-  await page.keyboard.press("Space");
-  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(modelos.filter((m) => m.uso === "grau").length);
-});
+  const topo = await quadro.evaluate((e) => e.getBoundingClientRect().top + scrollY - innerHeight * 0.5);
+  await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), topo);
+  await page.waitForTimeout(400);
+  const antes = await lente();
+  const caixa = (await quadro.boundingBox())!;
 
-test("com movimento reduzido, nada se anima", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/otica/");
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  if (!isMobile) {
+    // Só passar por cima, sem apertar botão.
+    await page.mouse.move(caixa.x + caixa.width * 0.25, caixa.y + caixa.height * 0.6);
+    await expect.poll(async () => antes.x - (await lente()).x).toBeGreaterThan(80);
+    await expect.poll(async () => (await lente()).y - antes.y).toBeGreaterThan(80);
+    // Sem atraso: no quadro seguinte ao movimento, a lente já está debaixo do mouse.
+    await page.evaluate(() => {
+      addEventListener(
+        "pointermove",
+        (m) =>
+          requestAnimationFrame(() => {
+            const aro = document.querySelector(".aro")!.getBoundingClientRect();
+            document.body.dataset.atraso = String(Math.abs(aro.left + aro.width / 2 - m.clientX));
+          }),
+        { once: true },
+      );
+    });
+    await page.mouse.move(caixa.x + caixa.width * 0.6, caixa.y + caixa.height * 0.6);
+    await expect(page.locator("body")).toHaveAttribute("data-atraso", /^[01](\.|$)/);
+    return;
+  }
+  const rolagem = () => page.evaluate(() => scrollY);
+  const cdp = await page.context().newCDPSession(page);
+  async function arrastar(x: number, y: number, dx: number, dy: number) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 12; i++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + (dx * i) / 12, y: y + (dy * i) / 12 }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(300);
+  }
+
+  // Na lente, pega fora do centro: ela anda o mesmo que o dedo e a página fica parada.
+  const paginaAntes = await rolagem();
+  await arrastar(caixa.x + antes.x + 40, caixa.y + antes.y + 30, -50, 150);
+  const depois = await lente();
+  expect(await rolagem()).toBe(paginaAntes);
+  expect(depois.x - antes.x).toBeCloseTo(-50, 0);
+  expect(depois.y - antes.y).toBeCloseTo(150, 0);
+
+  // Fora da lente, sobre as letras: a página rola e a lente fica onde estava.
+  await arrastar(caixa.x + caixa.width / 2, caixa.y + 60, 20, -150);
+  expect(await rolagem()).toBeGreaterThan(paginaAntes + 80);
+  expect(await lente()).toEqual(depois);
 });
 
 test("regras do catálogo e da sacola", () => {
-  // Filtros valem para a mesma variação: Farol mostarda só existe no tamanho largo.
-  const farol = modelos.find((m) => m.slug === "farol")!;
-  expect(variacaoPara(farol, { uso: [], largura: ["media"], cor: ["mostarda"] })).toBeUndefined();
-  expect(variacaoPara(farol, { uso: [], largura: [], cor: ["mostarda"] })?.tamanho.lente).toBe(54);
-  expect(new Set(modelos.flatMap((m) => m.tamanhos.map((t) => faixaDe(m, t))))).toEqual(new Set(["estreita", "media", "larga"]));
+  // Os tamanhos de um mesmo modelo têm nomes diferentes, senão o cliente não os distingue.
+  for (const m of modelos) expect(new Set(m.tamanhos.map((t) => faixaDe(m, t))).size, m.nome).toBe(m.tamanhos.length);
+  expect(new Set(modelos.map((m) => m.slug)).size).toBe(modelos.length);
 
   // O que vem do navegador não é confiável.
-  const item = { modelo: "farol", cor: "graxa", lente: 51, opcao: "apresentacao", qtd: 1 };
-  expect(interpretar(JSON.stringify([item]))).toHaveLength(1);
-  const ruins = [
-    { modelo: "x" },
-    { cor: "mostarda" },
-    { cor: "rosa" },
-    { lente: 1 },
-    { opcao: "solar" },
-    { qtd: 0 },
-    { qtd: 1.5 },
-    { qtd: "2" },
-  ];
-  expect(interpretar(JSON.stringify([null, 3, ...ruins.map((r) => ({ ...item, ...r }))]))).toEqual([]);
-  expect(interpretar(JSON.stringify([{ ...item, qtd: 99 }]))[0].qtd).toBe(5);
-  for (const texto of [null, "", "{", "{}", "null"]) expect(interpretar(texto)).toEqual([]);
+  const item = { modelo: "butuca", lente: 48, opcao: "apresentacao", qtd: 1 };
+  expect(interpretar("otica", JSON.stringify([item]))).toHaveLength(1);
+  expect(interpretar("otica-casco", JSON.stringify([item]))).toEqual([]);
+  const ruins = [{ modelo: "x" }, { lente: 1 }, { lente: 52 }, { opcao: "solar" }, { qtd: 0 }, { qtd: 1.5 }, { qtd: "2" }];
+  expect(interpretar("otica", JSON.stringify([null, 3, ...ruins.map((r) => ({ ...item, ...r }))]))).toEqual([]);
+  expect(interpretar("otica", JSON.stringify([{ ...item, qtd: 99 }]))[0].qtd).toBe(5);
+  for (const texto of [null, "", "{", "{}", "null"]) expect(interpretar("otica", texto)).toEqual([]);
 
   expect(precoFrete("padrao", 599)).toBe(24);
   expect(precoFrete("padrao", 600)).toBe(0);

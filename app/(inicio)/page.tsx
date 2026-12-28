@@ -7,7 +7,7 @@ export default function Page() {
         <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">Sites conceito</h1>
         <p className="text-lg lg:text-xl">Marcas inventadas, interfaces que funcionam. Abra e use.</p>
       </header>
-      <main className="grid grow grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))]">
+      <main className="grid grow lg:grid-cols-3">
         {sites.map((site) => (
           <a
             key={site.rota}
@@ -15,7 +15,7 @@ export default function Page() {
             className="group flex flex-col overflow-hidden px-5 pt-8 focus-visible:outline-4 focus-visible:-outline-offset-8 lg:px-10 lg:pt-12"
             style={{ background: site.cor, color: site.tinta }}
           >
-            <h2 className="text-5xl font-bold tracking-tight underline-offset-8 group-hover:underline lg:text-7xl">{site.nome}</h2>
+            <h2 className="text-5xl font-bold tracking-tight underline-offset-8 group-hover:underline xl:text-6xl">{site.nome}</h2>
             <p className="mt-3 mb-8 max-w-[34rem] text-lg lg:mb-12 lg:text-xl">
               <strong>{site.tipo}.</strong> {site.resumo}
             </p>

@@ -9,11 +9,19 @@ export const sites = [
     tinta: "#f4f7ff",
   },
   {
+    rota: "/otica-casco/",
+    nome: "Casco",
+    tipo: "Loja virtual",
+    resumo: "Óculos em tons de tartaruga, vistos de muito perto. Uma lente passa pelas letras borradas e mostra a diferença do grau.",
+    cor: "#e6a83a",
+    tinta: "#2b1810",
+  },
+  {
     rota: "/otica/",
     nome: "Vista Grossa",
     tipo: "Loja virtual",
-    resumo: "Óculos de acetato desenhados em milímetros, todos na mesma escala. Da vitrine ao checkout simulado.",
-    cor: "#f3a6b8",
-    tinta: "#420a1f",
+    resumo: "Óculos de grau e de sol com a lente montada na receita. Da vitrine ao checkout simulado.",
+    cor: "#14343b",
+    tinta: "#ffffff",
   },
 ];

@@ -34,28 +34,30 @@
   },
   "otica": {
     "itens": [
-      {
-        "nome": "rosto",
-        "foto": "1520529277867-dbf8c5e0b340",
-        "pagina": "MphctUUI9vA",
-        "autor": "jotalao",
-        "girar": 4.2,
-        "recorte": { "left": 186, "top": 639, "width": 1382, "height": 1382 },
-        "tamanhos": [
-          { "sufixo": "", "largura": 960, "altura": 960, "qualidade": 48 }
-        ]
-      },
-      {
-        "nome": "olhos",
-        "foto": "1520529277867-dbf8c5e0b340",
-        "pagina": "MphctUUI9vA",
-        "autor": "jotalao",
-        "girar": 4.2,
-        "recorte": { "left": 316, "top": 941, "width": 1122, "height": 466 },
-        "tamanhos": [
-          { "sufixo": "", "largura": 1040, "altura": 432, "qualidade": 48 }
-        ]
-      }
+      {"nome": "horizonte", "foto": "1766852304017-463972c4f9f1", "pagina": "pYuqCHq6kDE", "autor": "chuchu123456", "base": 2400, "tamanhos": [{"sufixo": "", "largura": 2000, "altura": 1333, "qualidade": 45}]},
+      {"nome": "horizonte-m", "foto": "1766852304017-463972c4f9f1", "pagina": "pYuqCHq6kDE", "autor": "chuchu123456", "base": 2400, "recorte": {"left": 1000, "top": 60, "width": 1000, "height": 1240}, "tamanhos": [{"sufixo": "", "largura": 800, "altura": 992, "qualidade": 45}]},
+      {"nome": "horizonte-lente", "foto": "1625541093629-9c4708ebbc93", "pagina": "qypcwlOf9eQ", "autor": "tannerrmorann__", "base": 2400, "tamanhos": [{"sufixo": "", "largura": 2000, "altura": 1068, "qualidade": 45}]},
+      {"nome": "horizonte-lente-m", "foto": "1625541093629-9c4708ebbc93", "pagina": "qypcwlOf9eQ", "autor": "tannerrmorann__", "base": 2400, "recorte": {"left": 350, "top": 0, "width": 1300, "height": 1282}, "tamanhos": [{"sufixo": "", "largura": 800, "altura": 789, "qualidade": 45}]},
+      {"nome": "olhos-1", "foto": "1546914782-96b636ea44e5", "pagina": "LHaqQkG_mgQ", "autor": "susanduran07", "base": 2400, "recorte": {"left": 367, "top": 333, "width": 1200, "height": 400}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 333, "qualidade": 50}]},
+      {"nome": "olhos-2", "foto": "1760549378826-2c25f00dbbc4", "pagina": "J27xRQWAnJ4", "autor": "bienarts14", "base": 2400, "recorte": {"left": 913, "top": 417, "width": 780, "height": 260}, "tamanhos": [{"sufixo": "", "largura": 780, "altura": 260, "qualidade": 55}]},
+      {"nome": "olhos-3", "foto": "1747302654028-a96a7842455e", "pagina": "KBRytaQYDGA", "autor": "agecymru", "base": 2400, "recorte": {"left": 390, "top": 433, "width": 1260, "height": 420}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 333, "qualidade": 50}]},
+      {"nome": "olhos-4", "foto": "1580852300654-03c803a14e24", "pagina": "y6yrNx1MBEg", "autor": "marcospradobr", "base": 2400, "recorte": {"left": 888, "top": 605, "width": 930, "height": 310}, "tamanhos": [{"sufixo": "", "largura": 930, "altura": 310, "qualidade": 55}]},
+      {"nome": "p-vigia", "foto": "1625591339971-4c9a87a66871", "pagina": "fWGMEbTzVAE", "autor": "redowandhrubo", "base": 2400, "recorte": {"left": 91, "top": 130, "width": 2228, "height": 1671}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-butuca", "foto": "1664962043397-0d0f70d03c4d", "pagina": "arWoSRonAk0", "autor": "redowandhrubo", "base": 2400, "recorte": {"left": 216, "top": 0, "width": 2027, "height": 1520}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-espia", "foto": "1625591342274-013866180475", "pagina": "OWfBsDDOUlQ", "autor": "redowandhrubo", "base": 2400, "recorte": {"left": 118, "top": 196, "width": 2183, "height": 1637}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-soslaio", "foto": "1646084081219-1090f72a531c", "pagina": "0zA84TFRjI8", "autor": "art441", "base": 2400, "recorte": {"left": 125, "top": 224, "width": 2125, "height": 1594}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-mirante", "foto": "1551910147-371009214918", "pagina": "PZD8elcoHPI", "autor": "art441", "base": 2400, "recorte": {"left": 212, "top": 90, "width": 1785, "height": 1339}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]}
+    ]
+  },
+  "otica-casco": {
+    "itens": [
+      {"nome": "iris", "foto": "1554129353-33bf3b19fc44", "pagina": "4EDJgGj419U", "autor": "ugodly", "base": 2400, "recorte": {"left": 200, "top": 0, "width": 1700, "height": 1600}, "tamanhos": [{"sufixo": "", "largura": 1600, "altura": 1506, "qualidade": 45}]},
+      {"nome": "iris-m", "foto": "1554129353-33bf3b19fc44", "pagina": "4EDJgGj419U", "autor": "ugodly", "base": 2400, "recorte": {"left": 200, "top": 60, "width": 1700, "height": 1400}, "tamanhos": [{"sufixo": "", "largura": 850, "altura": 700, "qualidade": 45}]},
+      {"nome": "exame", "foto": "1677773382668-8a84321836e9", "pagina": "-OpWKFHA_yQ", "autor": "joaosoaresmelo", "base": 2400, "recorte": {"left": 0, "top": 480, "width": 2400, "height": 1900}, "tamanhos": [{"sufixo": "", "largura": 1200, "altura": 950, "qualidade": 45}]},
+      {"nome": "p-relance", "foto": "1761896883591-0f3e5c9bfba7", "pagina": "YC6h3oEiLxc", "autor": "vooglam_official", "base": 2400, "recorte": {"left": 200, "top": 1530, "width": 1950, "height": 1462}, "desfocar": {"left": 312, "top": 798, "width": 160, "height": 60}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-rabo-de-olho", "foto": "1760446031441-65f456460d59", "pagina": "kQRtNeFxAcw", "autor": "zeelool_official", "base": 2400, "recorte": {"left": 0, "top": 870, "width": 2400, "height": 1800}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-luneta", "foto": "1649119161997-00ffc8c24e11", "pagina": "tUyg4nIQHPk", "autor": "luciasuescun", "base": 2400, "recorte": {"left": 202, "top": 402, "width": 2129, "height": 1597}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]},
+      {"nome": "p-janela", "foto": "1760446032400-506ec8963e6a", "pagina": "jS-vBufwKyY", "autor": "zeelool_official", "base": 2400, "recorte": {"left": 242, "top": 290, "width": 1909, "height": 1432}, "tamanhos": [{"sufixo": "", "largura": 1000, "altura": 750, "qualidade": 50}, {"sufixo": "-g", "largura": 1600, "altura": 1200, "qualidade": 45}]}
     ]
   }
 }

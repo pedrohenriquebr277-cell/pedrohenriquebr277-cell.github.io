@@ -9,13 +9,19 @@ const fotos = JSON.parse(readFileSync(new URL("./fotos.json", import.meta.url)))
 for (const [pasta, { tamanhos, itens }] of Object.entries(fotos)) {
   mkdirSync(`public/${pasta}`, { recursive: true });
   await Promise.all(
-    itens.map(async ({ nome, foto, girar = 0, recorte, tamanhos: proprios }) => {
+    itens.map(async ({ nome, foto, girar = 0, recorte, base = 1600, desfocar, tamanhos: proprios }) => {
       const saidas = (proprios ?? tamanhos).map((t) => ({ ...t, arquivo: `public/${pasta}/${nome}${t.sufixo}.avif` }));
       if (saidas.every((s) => existsSync(s.arquivo))) return;
-      const resposta = await fetch(`https://images.unsplash.com/photo-${foto}?w=1600&q=85&fm=jpg`);
+      const resposta = await fetch(`https://images.unsplash.com/photo-${foto}?w=${base}&q=85&fm=jpg`);
       if (!resposta.ok) throw new Error(`${nome}: HTTP ${resposta.status}`);
       let original = sharp(await resposta.arrayBuffer()).rotate(girar);
       if (recorte) original = original.extract(recorte);
+      if (desfocar) {
+        // Apaga marca de terceiro gravada no produto.
+        const inteira = await original.png().toBuffer();
+        const input = await sharp(inteira).extract(desfocar).blur(14).toBuffer();
+        original = sharp(await sharp(inteira).composite([{ input, left: desfocar.left, top: desfocar.top }]).png().toBuffer());
+      }
       for (const { largura, altura, qualidade, arquivo } of saidas)
         await original.clone().resize(largura, altura).avif({ quality: qualidade }).toFile(arquivo);
     }),

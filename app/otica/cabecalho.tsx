@@ -1,28 +1,24 @@
-"use client";
+import { LinkSacola } from "../_loja/controles";
 
-import { useSacola } from "./sacola";
+const link = "min-h-12 items-center px-1.5 underline-offset-4 hover:underline";
 
 export function Cabecalho() {
-  const pares = useSacola()?.reduce((soma, i) => soma + i.qtd, 0) ?? 0;
   return (
-    <header className="relative z-10 flex items-center justify-between gap-4 border-b-8 border-vinho bg-rosa px-4 lg:px-10">
-      <a href="/otica/" className="py-3 font-letreiro text-[1.75rem] leading-none lg:py-5 lg:text-4xl">
+    <header className="flex items-center justify-between gap-2 bg-petroleo px-4 text-white lg:px-16">
+      <a href="/otica/" className="py-4 font-titulo text-[min(1.5rem,6.4vw)] leading-none font-bold whitespace-nowrap">
         Vista Grossa
       </a>
-      <nav aria-label="Principal" className="flex items-center gap-1 font-semibold lg:gap-6">
-        <a href="/otica/#vitrine" className="hidden h-11 items-center px-2 underline-offset-4 hover:underline sm:flex">
-          Vitrine
+      <nav aria-label="Principal" className="flex font-semibold sm:gap-4">
+        <a href="/otica/#armacoes" className={`flex ${link}`}>
+          Armações
         </a>
-        <a href="/otica/#medir" className="hidden h-11 items-center px-2 underline-offset-4 hover:underline sm:flex">
-          Como medir
+        <a href="/otica/#lentes" className={`hidden sm:flex ${link}`}>
+          Lentes
         </a>
-        <a href="/otica/sacola/" className="flex h-11 items-center gap-2 rounded-placa bg-vinho px-4 text-cal hover:bg-verde">
-          Sacola
-          <span className="tabular-nums">
-            {pares}
-            <span className="sr-only">{pares === 1 ? " par" : " pares"}</span>
-          </span>
+        <a href="/otica/#comprar" className={`hidden sm:flex ${link}`}>
+          Como comprar
         </a>
+        <LinkSacola loja="otica" className={`flex gap-1.5 whitespace-nowrap ${link}`} />
       </nav>
     </header>
   );

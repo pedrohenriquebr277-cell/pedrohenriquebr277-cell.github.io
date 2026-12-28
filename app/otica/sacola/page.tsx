@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { ListaSacola } from "../../_loja/lista-sacola";
 import { Cabecalho } from "../cabecalho";
-import { ListaSacola } from "./lista-sacola";
 
 export const metadata: Metadata = {
   title: "Sacola",
@@ -12,10 +12,10 @@ export default function Page() {
   return (
     <>
       <Cabecalho />
-      <main className="grow bg-cal px-4 py-10 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-[72rem]">
-          <h1 className="text-5xl lg:text-6xl">Sacola</h1>
-          <ListaSacola />
+      <main className="px-4 py-10 lg:px-16 lg:py-16">
+        <div className="mx-auto max-w-[76rem]">
+          <h1 className="titulo text-5xl lg:text-6xl">Sacola</h1>
+          <ListaSacola loja="otica" />
         </div>
       </main>
     </>
